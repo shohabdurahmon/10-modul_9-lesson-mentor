@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor Guide - 9-Dars: Parolni Tiklash (Forgot Password)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0F172A; color: #e2e8f0; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        .pdp-cyan { color: #00D1D1; }
+        .brand-orange { color: #FF6B00; }
+
+        .glass-nav { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 107, 0, 0.15); }
+        .timeline-container { position: relative; padding-left: 2.5rem; }
+        .timeline-line { position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #FF6B00 0%, #7C3AED 50%, #00D1D1 100%); }
+
+        .step-card { background: #1E293B; border: 1px solid #334155; transition: all 0.3s ease; position: relative; }
+        .step-card:hover { box-shadow: 0 0 25px rgba(255, 107, 0, 0.08); transform: translateY(-2px); border-color: #FF6B00; }
+        .step-dot { position: absolute; left: -2.9rem; top: 1.5rem; width: 16px; height: 16px; border-radius: 50%; background: #0F172A; border: 3px solid; z-index: 10; }
+
+        .teacher-tip { background: rgba(255, 107, 0, 0.1); border-left: 4px solid #FF6B00; padding: 1.2rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
+        .warning-tip { background: rgba(234, 67, 53, 0.1); border-left: 4px solid #EA4335; padding: 1.2rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
+
+        .concept-badge { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        .code-container { background: #0b1120; border-radius: 8px; padding: 1.2rem; font-family: 'Fira Code', monospace; border: 1px solid #1e293b; font-size: 13px; line-height: 1.6; overflow-x: auto; box-shadow: inset 0 2px 4px rgba(0,0,0,0.5); }
+
+        /* Code highlight colors */
+        .c-keyword { color: #c678dd; } /* Purple */
+        .c-class { color: #e5c07b; } /* Yellow */
+        .c-string { color: #98c379; } /* Green */
+        .c-func { color: #61afef; } /* Blue */
+        .c-comment { color: #5c6370; font-style: italic; } /* Gray */
+        .c-var { color: #e06c75; } /* Red */
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <nav class="glass-nav fixed w-full top-0 z-50 h-16 flex items-center justify-between px-6 shadow-2xl">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-slate-800 border border-[#FF6B00] flex items-center justify-center text-[#FF6B00] shadow-[0_0_10px_rgba(255,107,0,0.2)]">
+                <i class="fas fa-key"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-white text-sm md:text-base leading-none">Mentor<span class="text-[#FF6B00]">Guide</span></h1>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">9-Dars: Forgot Password</p>
+            </div>
+        </div>
+
+        <!-- PDP Junior Logo -->
+        <div class="flex items-center gap-2">
+            <div class="hidden md:flex flex-col text-right leading-none mr-2">
+                <span class="font-black text-[22px] tracking-tight text-white">PDP</span>
+                <span class="text-[#00D1D1] font-bold text-[15px] tracking-tight mt-[-3px]">Junior</span>
+            </div>
+            <div class="w-10 h-10 bg-[#00D1D1] rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(0,209,209,0.3)] shrink-0">
+                <div class="w-6 h-3.5 bg-[#0F172A] rounded-full flex items-center justify-center">
+                    <span class="text-[7px] text-[#00D1D1] font-bold font-mono leading-none mt-[1px] ml-[1px]">&gt;_</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-28 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
+
+        <!-- Lesson Goal -->
+        <section class="mb-16 bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-3xl border border-[#FF6B00]/30 shadow-2xl relative overflow-hidden">
+            <i class="fas fa-unlock-alt absolute -right-10 -top-10 text-[200px] text-white/5 rotate-12"></i>
+
+            <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3 relative z-10">
+                <i class="fas fa-bullseye text-[#FF6B00]"></i> Dars Maqsadi & Fokus
+            </h2>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6 relative z-10">
+                O'tgan darsda ro'yxatdan o'tishda pochtani tasdiqlashni o'rgangan edik. Ushbu darsda o'quvchilar <b>Parolni unutganda uni tiklash (Account Recovery)</b> oqimini qurishadi. Bu dars oldingi darsning mantiqiy davomi bo'lib, o'quvchilar asosan mantiqni to'g'ri qurish (ketma-ketlik) va Django'da parollarni shifrlash (hashing) ustida ishlaydilar.
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
+                <div class="text-center p-3 bg-slate-900/80 rounded-xl border border-slate-700">
+                    <i class="fas fa-hourglass-half text-[#FF6B00] mb-2 text-lg"></i>
+                    <span class="block text-[10px] text-gray-500 uppercase">Vaqt</span>
+                    <span class="text-sm font-bold text-white">120 daqiqa</span>
+                </div>
+                <div class="text-center p-3 bg-slate-900/80 rounded-xl border border-slate-700">
+                    <i class="fas fa-brain text-purple-400 mb-2 text-lg"></i>
+                    <span class="block text-[10px] text-gray-500 uppercase">Qiyinchilik</span>
+                    <span class="text-sm font-bold text-white">O'rta</span>
+                </div>
+                <div class="text-center p-3 bg-slate-900/80 rounded-xl border border-slate-700">
+                    <i class="fas fa-project-diagram text-[#00D1D1] mb-2 text-lg"></i>
+                    <span class="block text-[10px] text-gray-500 uppercase">Asosiy Fokus</span>
+                    <span class="text-sm font-bold text-white">Ketma-ketlik (Flow)</span>
+                </div>
+                <div class="text-center p-3 bg-slate-900/80 rounded-xl border border-slate-700">
+                    <i class="fas fa-palette text-pink-400 mb-2 text-lg"></i>
+                    <span class="block text-[10px] text-gray-500 uppercase">UI/UX Vazifa</span>
+                    <span class="text-sm font-bold text-white">Limuna Dizayni</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Path -->
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <!-- STEP 1: Flow Explanation -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-[#FF6B00]"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-[#FF6B00] bg-[#FF6B00]/10">Student Slaydi: 1-2 (15 min)</span>
+                        <i class="fas fa-chalkboard-teacher text-[#FF6B00] text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Mantiqiy Oqimni Tushuntirish (Flow)</h3>
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        Kod yozishdan oldin o'quvchilar jarayon 3 ta bosqichdan iborat ekanligini yaxshilab tushunib olishlari shart. Bitta ham bosqich tushirib qoldirilsa tizim ishlamaydi.
+                    </p>
+
+                    <div class="teacher-tip">
+                        <h4 class="brand-orange font-bold text-xs mb-2 uppercase tracking-wider"><i class="fas fa-lightbulb"></i> Analogiya (Hayotiy misol):</h4>
+                        <p class="text-[13px] text-orange-50/90 leading-relaxed">"Tasavvur qiling, siz maktabingizdagi shkafchangiz (locker) parolini unutib qo'ydingiz.
+                        <br><br><b>1-qadam:</b> Qorovulga borib ismingizni aytasiz (Email kiritish). U jurnaldan sizni qidiradi.
+                        <br><b>2-qadam:</b> Qorovul ishonch hosil qilish uchun ota-onangizga SMS jo'natadi va siz o'sha kodni aytib berishingiz kerak (OTP Verify).
+                        <br><b>3-qadam:</b> Kod to'g'ri chiqsa, qorovul sizga shkafchangizga yangi qulf osishga ruxsat beradi (New Password formasi). Agar to'g'ridan-to'g'ri 3-qadamga kirsangiz, qorovul sizni haydab soladi!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Email Validation Logic -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-purple-500"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-purple-400 bg-purple-500/10">Student Slaydi: 3 (25 min)</span>
+                        <i class="fas fa-envelope-open text-purple-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">1-Bosqich: ForgotPasswordView (Emailni tekshirish)</h3>
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        Bu yerda asosiy tushuntirilishi kerak bo'lgan narsa shuki: biz faqatgina bazada mavjud bo'lgan userlargagina kod yuborishimiz kerak.
+                    </p>
+
+                    <div class="bg-slate-900 border border-slate-700 p-5 rounded-xl space-y-4 mb-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 shrink-0"><i class="fas fa-exclamation"></i></div>
+                            <div>
+                                <p class="text-sm font-bold text-white mb-1">Muhim Konsepsiya: .first()</p>
+                                <p class="text-xs text-gray-400">O'quvchilarga nega <code>.get()</code> emas, balki <code>.filter(email=email).first()</code> ishlatilganini so'rang. <br><b>Javob:</b> Chunki <code>.get()</code> agar email bazada topilmasa <i>DoesNotExist</i> degan qizil xato (error) berib saytni qulatadi. <code>.first()</code> esa shunchaki <i>None</i> qaytaradi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-container">
+                        <span class="c-comment"># Nega if user: tekshiruvi muhim?</span><br>
+                        user = User.objects.filter(email=email).first()<br><br>
+                        <span class="c-keyword">if</span> user:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-comment"># Faqat ro'yxatdan o'tganlarga kod yuboramiz</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;code = generate_code()<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;request.session[<span class="c-string">"reset_user_id"</span>] = user.id<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;...
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Password Hashing (CRUCIAL) -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-[#00D1D1]"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-[#00D1D1] bg-[#00D1D1]/10">Student Slaydi: 4 (25 min)</span>
+                        <i class="fas fa-user-shield text-[#00D1D1] text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">2-Bosqich: SetNewPasswordView (Hashing)</h3>
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        Kod tasdiqlangach (verify oqimi 8-darsda o'tilgan, shunga o'xshash), foydalanuvchi yangi parol kiritadi. Bu darsning eng muhim Djangoga xos qoidasi aynan shu yerda!
+                    </p>
+
+                    <div class="warning-tip">
+                        <h4 class="text-[#EA4335] font-bold text-xs mb-2 uppercase tracking-wider"><i class="fas fa-skull-crossbones"></i> Eng ko'p qilinadigan xato!</h4>
+                        <p class="text-[13px] text-red-50/90 leading-relaxed">Ko'pchilik studentlar parolni oddiy matn kabi saqlashga harakat qilishadi: <code>user.password = pass1</code>. Agar ular shunday qilsa, <b>Login umuman ishlamay qoladi!</b> Chunki Django parollarni tekshirayotganda HASH (shifrlangan) qilingan deb o'ylaydi.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-red-500/30 bg-red-500/5 rounded-xl p-4">
+                            <h5 class="text-red-400 font-bold text-xs mb-2 flex items-center gap-2"><i class="fas fa-times"></i> Noto'g'ri (Xato)</h5>
+                            <code class="text-xs text-gray-300">user = User.objects.get(id=...)<br>user.password = pass1 <span class="text-red-400"># XATO!</span><br>user.save()</code>
+                        </div>
+                        <div class="border border-green-500/30 bg-green-500/5 rounded-xl p-4">
+                            <h5 class="text-green-400 font-bold text-xs mb-2 flex items-center gap-2"><i class="fas fa-check"></i> To'g'ri (Hashing)</h5>
+                            <code class="text-xs text-gray-300">user = User.objects.get(id=...)<br><span class="text-yellow-400 font-bold">user.set_password(pass1)</span><br>user.save()</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: Evaluating the UI Task (Limuna) -->
+            <div class="mb-6 relative">
+                <div class="step-dot border-[#5B4EF0] bg-slate-900 border-[3px]"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-[#5B4EF0] shadow-[0_0_30px_rgba(91,78,240,0.1)] bg-slate-800/80">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-white bg-[#5B4EF0] px-3 py-1">Student Slaydi: 5 (Limuna UI)</span>
+                        <i class="fas fa-paint-brush text-[#5B4EF0] text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Limuna Dizaynini Baholash (Frontend UI)</h3>
+
+                    <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                        Mustaqil ish sifatida studentlar slayddagi rasmlarga qarab Limuna loyihasining "Parolni tiklash" oqimi sahifalarini yasashlari kerak. Mentor sifatida siz kod emas, asosiy detallarga e'tibor qaratishingiz kerak.
+                    </p>
+
+                    <div class="bg-slate-900 border border-slate-700 p-5 rounded-xl space-y-5">
+                        <h4 class="text-white font-bold flex items-center gap-2"><i class="fas fa-search text-[#5B4EF0]"></i> Nimalarga e'tibor berasiz?</h4>
+
+                        <div class="flex items-start gap-3 text-sm text-gray-300 border-b border-slate-700 pb-4">
+                            <div class="w-8 h-8 rounded bg-[#5B4EF0]/20 text-[#5B4EF0] flex items-center justify-center font-bold shrink-0"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <p class="font-bold text-white mb-1">1-Qadam: Email kiritish (Forgot Password)</p>
+                                <ul class="text-[12px] list-disc ml-4 space-y-1 mt-2 text-gray-400">
+                                    <li>Input formasi Tailwindda <code class="text-[#5B4EF0]">focus-within:border-[#5B4EF0]</code> qilinganmi? (Inputga bosganda border binafsharang bo'lishi).</li>
+                                    <li>Ortga qaytish strelkasi qo'yilganmi?</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 text-sm text-gray-300 border-b border-slate-700 pb-4">
+                            <div class="w-8 h-8 rounded bg-[#5B4EF0]/20 text-[#5B4EF0] flex items-center justify-center font-bold shrink-0"><i class="fas fa-border-all"></i></div>
+                            <div>
+                                <p class="font-bold text-white mb-1">2-Qadam: 4 ta OTP katakcha (Verify)</p>
+                                <ul class="text-[12px] list-disc ml-4 space-y-1 mt-2 text-gray-400">
+                                    <li>Oddiy text input o'rniga haqiqatan ham 4 ta alohida <code class="text-green-400">&lt;input maxlength="1"&gt;</code> ishlatilganmi?</li>
+                                    <li>Raqamlar markazda (<code class="text-yellow-400">text-center</code>) va katta o'lchamda ko'rinyaptimi?</li>
+                                    <li>"Qaytadan yuborish" havolasi joyidami?</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 text-sm text-gray-300">
+                            <div class="w-8 h-8 rounded bg-[#5B4EF0]/20 text-[#5B4EF0] flex items-center justify-center font-bold shrink-0"><i class="fas fa-eye"></i></div>
+                            <div>
+                                <p class="font-bold text-white mb-1">3-Qadam: Login / Parol yasash</p>
+                                <ul class="text-[12px] list-disc ml-4 space-y-1 mt-2 text-gray-400">
+                                    <li>Parol maydonida ko'zcha ikonkasiga (Show/Hide password) joy ajratilganmi?</li>
+                                    <li>"Parolni unutdingizmi?" linki Login formaning aynan tepadagi o'ng burchagida turibdimi (Dizaynga binoan Flexbox ishlatilganmi)?</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 p-3 bg-indigo-900/30 rounded-lg border border-indigo-500/30">
+                            <p class="text-xs text-indigo-300"><i class="fas fa-info-circle mr-1"></i> <b>Eslatma:</b> Dizaynning asosiy rangi Limuna Binafsharang: <code class="bg-black/50 px-1 rounded">#5B4EF0</code>. Tugmalar aynan shu rangda bo'lishini va hover bo'lganda to'qroq bo'lishini talab qiling.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5: Homework Instructions (NovaMarket) -->
+            <div class="mb-6 relative">
+                <div class="step-dot border-nova-green bg-slate-900 border-[3px]"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-nova-green shadow-[0_0_30px_rgba(0,166,81,0.1)] bg-slate-800/80">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-white bg-nova-green px-3 py-1">Student Slaydi: 6-7 (Uy Vazifasi)</span>
+                        <i class="fas fa-home text-nova-green text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Uy Vazifasini Tushuntirish & Tekshirish</h3>
+
+                    <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                        O'quvchilarga uy vazifasining maqsadi nafaqat kod ko'chirish, balki "Muskul Xotirasini" (Muscle Memory) shakllantirish va real loyihaga moslashtirish ekanligini ta'kidlang. Slayd oxirida berilgan ikki bosqichli topshiriqni quyidagicha nazorat qilasiz:
+                    </p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Part 1 -->
+                        <div class="bg-slate-900 border border-slate-700 p-5 rounded-xl">
+                            <h4 class="text-white font-bold flex items-center gap-2 mb-3"><i class="fas fa-redo-alt text-brand-orange"></i> Part 1: Mastery Challenge</h4>
+                            <p class="text-[13px] text-gray-400 mb-4">O'quvchilar logikalarni 3 marta qayta yozishlari kerak.</p>
+                            <ul class="text-[12px] list-none space-y-3 text-gray-300">
+                                <li class="flex gap-2 items-start"><i class="fas fa-check text-green-500 mt-0.5"></i> <span>Quruq nusxa (copy-paste) emasligiga ishonch hosil qiling. 3 marta yozilganini kodlar orasidagi kichik farqlaridan bilsangiz bo'ladi.</span></li>
+                                <li class="flex gap-2 items-start"><i class="fas fa-check text-green-500 mt-0.5"></i> <span>Ulardan <b>views.py</b> dagi har bir qator nima ish qilishini so'rang (ayniqsa <code>set_password</code> qismini).</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Part 2 -->
+                        <div class="bg-slate-900 border border-slate-700 p-5 rounded-xl">
+                            <h4 class="text-white font-bold flex items-center gap-2 mb-3"><i class="fas fa-store text-nova-green"></i> Part 2: NovaMarket Integratsiyasi</h4>
+                            <p class="text-[13px] text-gray-400 mb-4">Darsda qilingan barcha ishlarni real loyiha - NovaMarket fayllariga qo'shish.</p>
+                            <ul class="text-[12px] list-none space-y-3 text-gray-300">
+                                <li class="flex gap-2 items-start"><i class="fas fa-check text-green-500 mt-0.5"></i> <span>NovaMarket dizaynidagi (qora fon, yashil tugmalar) formalar to'liq ishlashini talab qiling. Backendni Frontga ulashlari kerak.</span></li>
+                                <li class="flex gap-2 items-start"><i class="fas fa-check text-green-500 mt-0.5"></i> <span>Emailga haqiqiy kod kelishi bilan NovaMarket da parolni muvaffaqiyatli tiklab, yangi parol bilan Login qilishni sizga amalda ko'rsatib berishsin.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3 bg-green-900/20 border border-green-500/30 rounded-lg">
+                        <p class="text-xs text-green-400"><i class="fas fa-bullhorn mr-1"></i> <b>Mentorga eslatma:</b> O'quvchilarga vazifani "Zip" qilib jo'natishda xotira to'lib ketmasligi uchun majburiy ravishda <b>venv</b> papkasini o'chirib tashlashni eslatib qo'ying!</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-10 text-center text-gray-600 text-[10px] tracking-[0.2em] border-t border-slate-800 uppercase bg-slate-900 mt-10">
+        &copy; 2026 PDP Junior Academy | Teacher's Manual - Lesson 9
+    </footer>
+
+</body>
+</html>
